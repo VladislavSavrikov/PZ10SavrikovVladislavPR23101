@@ -15,7 +15,7 @@ public class Draw2D extends View {
     public Draw2D(Context context) {
         super(context);
         Resources res = this.getResources();
-        mBitmap = BitmapFactory.decodeResource(res, R.drawable.flutterrshy);
+        mBitmap = BitmapFactory.decodeResource(res, R.drawable.twc);
 
     }
 
@@ -35,7 +35,7 @@ public class Draw2D extends View {
         mPaint.setStyle(Paint.Style.FILL);
 
         // закрашиваем холст белым цветом
-        mPaint.setColor(Color.parseColor("#ADD8E6"));
+        mPaint.setColor(Color.parseColor("#77c7d7"));
         canvas.drawPaint(mPaint);
 
         // Рисуем жёлтый круг
@@ -43,65 +43,58 @@ public class Draw2D extends View {
         mPaint.setColor(Color.YELLOW);
         canvas.drawCircle(width - 30, 30, 100, mPaint);
 
-        mPaint.setColor(Color.RED);
-        canvas.drawCircle((float) ((double) width /2 * (0.2 + 1)), height - 350 - 25, 25, mPaint);
 
+        // Лужайка
         mPaint.setColor(Color.GREEN);
         canvas.drawRect(0, height - 30, width, height, mPaint);
+
+        // Стол
         mPaint.setColor(Color.parseColor("#964B00"));
-        canvas.drawRect((float) width / 3, height - 330, (float) width / 3 + 20, height - 30, mPaint);
-        canvas.drawRect((float) width / 3 * 2, height - 330, (float) width / 3 * 2 + 20, height - 30, mPaint);
-        canvas.drawRect((float) width / 3 - 40, height - 350, (float) width / 3 * 2 + 60, height - 330, mPaint);
+        canvas.drawRect((float) width / 10, (float) height / 5 - 30, (float) width / 10 + 20, height - 30, mPaint);
+        canvas.drawRect((float) width / 10 * 9, (float) height / 5 - 30, (float) width / 10 * 9 + 20, height - 30, mPaint);
+        canvas.drawRect((float) width / 10, (float) height / 5 * 3 - 20, (float) width / 10 * 9 + 20, (float) height / 5 * 3, mPaint);
 
-        mPaint.setColor(Color.BLUE);
-        mPaint.setStyle(Paint.Style.FILL);
-        mPaint.setAntiAlias(true);
-        mPaint.setTextSize(32);
-        canvas.drawText("Лужайка только для Флаттершай", 30, height - 32, mPaint);
-
-        mPaint.setColor(Color.parseColor("#964B00"));
-        mPaint.setStyle(Paint.Style.FILL);
-        mPaint.setAntiAlias(true);
-        mPaint.setTextSize(32);
-        canvas.drawText("Стол. Для Пинки Пай", (float) width / 3 + 20, height - 330 + 32, mPaint);
-
-        int x = width - 170-75;
-        int y = 190+75;
-
-        mPaint.setColor(Color.GRAY);
-        mPaint.setTextSize(27);
-        String str2rotate = "Лучик солнца!";
-
+        double kat1 = (double)height / 5 - 30;
+        double kat2 = (double) width / 10 * 4;
+        double hip = Math.sqrt(Math.pow(kat1, 2) + Math.pow(kat2, 2));
+        float deg = (float)Math.toDegrees( Math.asin(kat1/hip) );
         canvas.save();
-// Создаём ограничивающий прямоугольник для наклонного текста
-// поворачиваем холст по центру текста
-        canvas.rotate(-45, x + mRect.exactCenterX(), y + mRect.exactCenterY());
+        canvas.rotate(-deg, (float) width / 10 + mRect.exactCenterX(), (float) height / 5 - 30 + mRect.exactCenterY());
 
-// Рисуем текст
-        mPaint.setStyle(Paint.Style.FILL);
-        canvas.drawText(str2rotate, x, y, mPaint);
-
+        canvas.drawRect((float) width / 10, (float) height / 5 - 10, (float) width / 10 + (float)hip + 10, (float) height / 5 - 30, mPaint);
 
         canvas.restore();
 
-        canvas.drawBitmap(mBitmap, (float) width / 3 * 2 + 20, height - mBitmap.getHeight(), mPaint);
-        mBitmap = BitmapFactory.decodeResource(res, R.drawable.pp);
-        canvas.drawBitmap(mBitmap, (float) width / 3 - 40, height - 350 - mBitmap.getHeight(), mPaint);
-        mBitmap = BitmapFactory.decodeResource(res, R.drawable.rd);
-        canvas.drawBitmap(mBitmap, 0, 250, mPaint);
-
-        mPaint.setColor(Color.BLUE);
-        mPaint.setTextSize(27);
-        String str4rotate = "Рейнбоу Дэш!";
-
         canvas.save();
-        canvas.rotate(-50, 0 + (float) mBitmap.getWidth() / 2 + mRect.exactCenterX() + 100, 250 + 95 + mRect.exactCenterY());
+        canvas.rotate(deg, (float) width / 10 * 9 + mRect.exactCenterX() + 20, (float) height / 5 - 30 + mRect.exactCenterY());
 
+
+        canvas.drawRect((float) width / 10 * 9 - (float)hip + 10, (float) height / 5 - 10, (float) width / 10 * 9 + 20, (float) height / 5 - 30, mPaint);
+
+        mPaint.setTextSize(45);
         mPaint.setStyle(Paint.Style.FILL);
-        canvas.drawText(str4rotate, (float) mBitmap.getWidth() / 2 + 100, 250 + 95, mPaint);
-
-
+        canvas.drawText("Крыша для поней", (float) width / 10 * 9 - (float)hip + 30, (float) height / 5 - 10 + 45, mPaint);
         canvas.restore();
+
+
+        // Флаттершай
+        canvas.drawBitmap(mBitmap,  (float) width / 10 + 20 - 180, (float) height / 5 * 3 - 20 - mBitmap.getHeight() + 120, mPaint);
+        // Пинки
+        mBitmap = BitmapFactory.decodeResource(res, R.drawable.rdc);
+        canvas.drawBitmap(mBitmap, (float) width / 2 - ((float) mBitmap.getWidth() /2), (float) height / 5 * 3 - 20 - mBitmap.getHeight() + 10, mPaint);
+        // Радуга
+        mBitmap = BitmapFactory.decodeResource(res, R.drawable.rtc);
+        canvas.drawBitmap(mBitmap, (float) width / 10 * 9 - mBitmap.getWidth(), (float) height / 5 * 3 - 20 - mBitmap.getHeight() + 30, mPaint);
+        // Радуга
+        mBitmap = BitmapFactory.decodeResource(res, R.drawable.ajc);
+        canvas.drawBitmap(mBitmap, (float) width / 10 + 20, height - 30 - mBitmap.getHeight() + 10, mPaint);
+        // Радуга
+        mBitmap = BitmapFactory.decodeResource(res, R.drawable.ppc);
+        canvas.drawBitmap(mBitmap, (float) width / 2 - ((float) mBitmap.getWidth() /2), height - 30 - mBitmap.getHeight() + 10, mPaint);
+        // Радуга
+        mBitmap = BitmapFactory.decodeResource(res, R.drawable.fsc);
+        canvas.drawBitmap(mBitmap, (float) width / 10 * 9 - mBitmap.getWidth(), height - 30 - mBitmap.getHeight() + 80, mPaint);
+
     }
 
 }
